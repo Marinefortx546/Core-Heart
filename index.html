@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>core_heart.sys</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .terminal {
+            width: 100%;
+            max-width: 650px;
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .header {
+            color: #8b949e;
+            border-bottom: 1px solid #21262d;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        .heart {
+            color: #ff4b4b;
+            text-align: center;
+            white-space: pre;
+            font-size: 14px;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(255, 75, 75, 0.6);
+            animation: pulse 1.2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        .title { color: #ff79c6; font-weight: bold; margin-top: 20px; }
+        .text { color: #f8f8f2; margin-left: 15px; margin-bottom: 15px; line-height: 1.5; }
+        .system { color: #f1fa8c; }
+        .commit { color: #8b949e; font-style: italic; border-top: 1px solid #21262d; padding-top: 15px; margin-top: 20px; }
+        .final { color: #ffb86c; font-weight: bold; font-size: 1.1rem; margin-top: 10px; }
+        .cursor { animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="terminal">
+    <div class="header">📁 main_branch // core_heart.sys</div>
+    <div id="heart-box" class="heart"></div>
+    <div id="terminal-content"></div>
+</div>
+
+<script>
+const heartString = 
+`   ♥♥♥♥♥♥       ♥♥♥♥♥♥   
+ ♥♥♥♥♥♥♥♥♥•   •♥♥♥♥♥♥♥♥♥ 
+♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥
+♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥
+  ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥  
+    ♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥♥    
+      ♥♥♥♥♥♥♥♥♥♥♥♥♥      
+        ♥♥♥♥♥♥♥♥♥        
+          ♥♥♥♥•          
+            ♥            `;
+
+const scriptLines = [
+    { type: 'system', text: '[SYSTEM]: Initializing connection to core_heart.sys...' },
+    { type: 'system', text: '[STATUS]: Connection established successfully.<br><br>' },
+    { type: 'title', text: '• FROM DAY ONE:' },
+    { type: 'text', text: 'I have watched the sheer depth of your efforts. You poured your heart into us right from the start, never holding back. Your dedication is a beautiful constant in my life, and I see every single thing you do. I treasure it more than words can say.<br><br>' },
+    { type: 'title', text: '• WHY I ADORE YOU:' },
+    { type: 'text', text: '↳ Your unmatched grace, even when the world gets loud.<br>↳ The genuine, pure warmth you bring into my quietest spaces.<br>↳ The way you make "loving someone" feel like the easiest thing in the world.<br><br>' },
+    { type: 'title', text: '• THE TRUTH ABOUT YOUR ABSENCE:' },
+    { type: 'text', text: 'When you are not next to me, your absence speaks louder than any noise. It’s a heavy, quiet space that proves one beautiful reality: even when you aren\'t here, you occupy every single one of my thoughts. Your absence means infinitely more than anyone else\'s presence.' },
+    { type: 'commit', text: '<br>[COMMIT]: Changes permanently saved to heart.main_branch' },
+    { type: 'final', text: '[FINAL STATUS]: It\'s always you. 💐' }
+];
+
+const contentDiv = document.getElementById('terminal-content');
+const heartBox = document.getElementById('heart-box');
+
+let heartIndex = 0;
+function printHeart() {
+    if (heartIndex < heartString.length) {
+        heartBox.innerHTML += heartString[heartIndex];
+        heartIndex++;
+        setTimeout(printHeart, 3);
+    } else {
+        setTimeout(printLines, 500);
+    }
+}
+
+let lineIndex = 0;
+function printLines() {
+    if (lineIndex < scriptLines.length) {
+        const line = scriptLines[lineIndex];
+        const p = document.createElement('div');
+        p.className = line.type;
+        contentDiv.appendChild(p);
+        
+        let charIndex = 0;
+        let currentText = '';
+        
+        function typeChar() {
+            if (line.text.slice(charIndex, charIndex + 4) === '<br>') {
+                currentText += '<br>';
+                charIndex += 4;
+            } else {
+                currentText += line.text[charIndex];
+                charIndex++;
+            }
+            
+            p.innerHTML = currentText + '<span class="cursor">|</span>';
+            
+            if (charIndex < line.text.length) {
+                setTimeout(typeChar, 25);
+            } else {
+                p.innerHTML = currentText;
+                lineIndex++;
+                setTimeout(printLines, 400);
+            }
+        }
+        typeChar();
+    }
+}
+
+printHeart();
+</script>
+
+</body>
+</html>
